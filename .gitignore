@@ -10,3 +10,7 @@ data/processed/
 
 # Temporary files
 *.log
+
+# Internal/client-only documents
+reports/FlowCast_Step11_Requirements_Gap_Analysis.docx
+reports/PRD_Traceability_Matrix.md
