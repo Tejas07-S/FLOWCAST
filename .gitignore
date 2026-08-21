@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+
+# Generated datasets — recreated by run_flowcast.py
+data/interim/
+data/processed/
+
+# Temporary files
+*.log

@@ -1,0 +1,44 @@
+{
+  "test_window": {
+    "start": "2025-05-09 11:30:00",
+    "end": "2025-05-31 23:00:00",
+    "rows": 27000,
+    "status": "untouched before this evaluation"
+  },
+  "volume": [
+    {
+      "model": "Random Forest",
+      "MAE": 41.10837964896656,
+      "RMSE": 60.83093379930777,
+      "MAPE": 9.788421656357029,
+      "R2": 0.9550054849375094
+    },
+    {
+      "model": "NumPy GRU",
+      "MAE": 46.117583589868076,
+      "RMSE": 66.1275407995486,
+      "MAPE": 11.72822682239784,
+      "R2": 0.946828935724437
+    }
+  ],
+  "congestion": {
+    "model": "Random Forest",
+    "Accuracy": 0.8625925925925926,
+    "Macro-F1": 0.756330840786756,
+    "Precision macro": 0.7435518748284519,
+    "Recall macro": 0.7708454006293897
+  },
+  "accident_risk": {
+    "model": "Random Forest",
+    "ROC-AUC": 0.5358665440798283,
+    "F1@0.5": 0.01405152224824356,
+    "Recall@0.5": 0.011673151750972763,
+    "Positive rate": 0.009518518518518518
+  },
+  "acceptance": {
+    "volume_mape_le_12": true,
+    "congestion_macro_f1_ge_080": false,
+    "risk_auc_ge_075": false,
+    "gru_beats_classical_rmse": false
+  }
+}

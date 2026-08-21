@@ -1,0 +1,36 @@
+# Core libraries are pinned rather than floor-bounded because every .joblib
+# file under models/ was fit and verified against these exact versions.
+# scikit-learn in particular is NOT safe to float here: a version mismatch
+# can make saved models fail to load outright (seen and fixed during the
+# Step 11 audit -- see reports/step11_project_fix_report.md).
+pandas==3.0.2
+numpy==2.4.4
+scikit-learn==1.9.0
+joblib==1.5.3
+
+# UI / plotting / data-format libraries are now pinned too, not just
+# floor-bounded ("streamlit>=1.62" etc). A floor-only spec lets pip's
+# resolver pick a DIFFERENT, untested release on a different machine or at
+# a different point in time -- which is exactly what happened during
+# validation: an unpinned streamlit pulled a newer release whose own
+# dependency tree required a `starlette` version that conflicted with an
+# already-installed `fastapi` on that machine, even though this project
+# never imports fastapi or starlette itself (verified: no reference to
+# either anywhere in src/ or dashboard/). Pinning to the exact versions
+# already verified end-to-end in this project removes that whole class of
+# transitive-dependency surprise, without downgrading anything or adding
+# fastapi/starlette as an explicit (unnecessary) dependency of our own.
+streamlit==1.62.0
+plotly==6.9.0
+matplotlib==3.10.8
+pyarrow==25.0.1
+
+# XGBoost is a HARD requirement, not optional: models/travel_time_model.joblib
+# and models/xgb_volume.joblib / xgb_congestion.joblib / xgb_risk.joblib are
+# pickled XGBRegressor/XGBClassifier objects, and unpickling them requires
+# xgboost to be importable -- the dashboard's Travel Time and Live Prediction
+# pages will fail to load without it. (train_advanced.py, if you re-run it,
+# still degrades gracefully and skips its own XGBoost comparison step if this
+# import fails -- that graceful-skip behavior is unrelated to loading the
+# already-trained travel-time model, which does not degrade gracefully.)
+xgboost==3.4.1

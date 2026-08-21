@@ -1,0 +1,27 @@
+{
+  "model_name": "XGBoost",
+  "task": "congestion",
+  "artifact": "models/xgb_congestion.joblib",
+  "training_window": {
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000"
+  },
+  "split": "Chronological 70% train / 15% validation / 15% untouched test",
+  "feature_set_file": "models/feature_list.txt",
+  "hyperparameters": {
+    "n_estimators": 260,
+    "max_depth": 8,
+    "learning_rate": 0.07,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "random_state": 42,
+    "objective": "multi:softprob",
+    "label_encoding": "models/xgb_congestion_label_encoder.joblib (required by current xgboost; see reports/step12_must_priority_implementation.md)"
+  },
+  "validation_metrics": {
+    "Macro-F1": 0.7516108226033803
+  },
+  "test_metrics": null,
+  "status": "candidate, not selected -- worse than the production HistGradientBoosting model (0.749 vs 0.769 val)",
+  "limitations": "Not evaluated on the held-out test window since it was not selected in validation."
+}

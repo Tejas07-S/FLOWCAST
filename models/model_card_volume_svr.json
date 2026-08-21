@@ -1,0 +1,25 @@
+{
+  "model_name": "SVR (RBF kernel)",
+  "task": "traffic_volume",
+  "artifact": "models/svr_volume.joblib",
+  "training_window": {
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000"
+  },
+  "split": "Chronological 70% train / 15% validation / 15% untouched test",
+  "feature_set_file": "models/feature_list.txt",
+  "hyperparameters": {
+    "C": 20,
+    "epsilon": 0.08,
+    "gamma": "scale",
+    "kernel": "rbf",
+    "training_sample_size": 5000
+  },
+  "validation_metrics": {
+    "MAPE": 13.25303109486964,
+    "RMSE": 78.25925704525169
+  },
+  "test_metrics": null,
+  "status": "candidate, not selected -- weakest regression candidate on validation",
+  "limitations": "Trained on a 5,000-row time-ordered sample (kernel SVR does not scale to the full 126k-row training set on this hardware), so it sees less data than the tree-based models."
+}

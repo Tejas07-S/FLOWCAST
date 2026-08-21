@@ -1,0 +1,24 @@
+{
+  "model_name": "Linear Regression",
+  "task": "traffic_volume",
+  "artifact": "models/volume_linear_regression.joblib",
+  "training_window": {
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000"
+  },
+  "split": "chronological unique timestamps: 70% train / 15% validation / 15% untouched test",
+  "feature_set_file": "models/feature_list.txt",
+  "feature_count": 46,
+  "hyperparameters": {
+    "note": "ordinary least squares (scikit-learn LinearRegression), no tunable hyperparameters"
+  },
+  "validation_metrics": {
+    "MAE": 50.2083,
+    "RMSE": 71.4184,
+    "MAPE": 13.02,
+    "R2": 0.9343
+  },
+  "test_metrics": null,
+  "status": "candidate, not selected -- Random Forest had lower validation RMSE",
+  "limitations": "Assumes a linear relationship between features and volume; underfits relative to tree-based models on this data."
+}

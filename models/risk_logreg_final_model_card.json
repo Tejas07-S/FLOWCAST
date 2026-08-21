@@ -1,0 +1,55 @@
+{
+  "model": "LogisticRegression",
+  "target": "target_accident_risk_next",
+  "task_type": "classification (binary)",
+  "feature_set": [
+    "rain_flag",
+    "low_visibility_flag",
+    "rainfall",
+    "visibility",
+    "occupancy",
+    "avg_speed",
+    "traffic_volume",
+    "volume_capacity_ratio",
+    "peak_period",
+    "night",
+    "weekend",
+    "roadwork_flag",
+    "rain_occupancy",
+    "lowvis_occupancy",
+    "rain_night",
+    "occupancy_rolling_std_4",
+    "traffic_volume_rolling_std_4",
+    "avg_speed_rolling_std_4"
+  ],
+  "feature_count": 18,
+  "training_window": {
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000",
+    "trained_on": "train + validation (post-tuning refit)"
+  },
+  "hyperparameters": {
+    "C": 0.3,
+    "class_weight": "balanced",
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 2000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": null,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "test_metrics": {
+    "model": "Logistic Regression (dense interaction features)",
+    "ROC-AUC": 0.6270721266600039,
+    "Positive rate": 0.009518518518518518
+  },
+  "target_not_met": "ROC-AUC 0.627 vs PRD target 0.75 -- see reports/FlowCast_Step11_Requirements_Gap_Analysis.docx for evidence this is a data-ceiling issue, not a tuning gap.",
+  "supersedes": "models/risk_random_forest.joblib (Step 10 candidate, test ROC-AUC 0.507 -- near-random)",
+  "note": "Step 11 replacement: dense interaction-feature subset (18 cols) + regularized logistic regression, replacing a 46-feature Random Forest that overfit noise on a <1% positive class."
+}

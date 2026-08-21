@@ -1,0 +1,32 @@
+{
+  "model_name": "Random Forest (Step 10)",
+  "task": "accident_risk",
+  "artifact": "models/risk_random_forest.joblib",
+  "training_window": {
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000"
+  },
+  "split": "chronological unique timestamps: 70% train / 15% validation / 15% untouched test",
+  "feature_set_file": "models/feature_list.txt",
+  "feature_count": 46,
+  "hyperparameters": {
+    "n_estimators": 20,
+    "max_depth": 18,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "random_state": 42
+  },
+  "validation_metrics": {
+    "ROC-AUC": 0.4988,
+    "F1": 0.0234
+  },
+  "test_metrics": {
+    "model": "Random Forest",
+    "ROC-AUC": 0.545501051877134,
+    "F1@0.5": 0.016771488469601678,
+    "Recall@0.5": 0.01556420233463035,
+    "Positive rate": 0.009518518518518518
+  },
+  "status": "superseded by Step 11 production model (Logistic Regression) -- ROC-AUC 0.507 vs 0.627",
+  "limitations": "46 mostly-irrelevant features against a <1% positive class caused this model to fit noise; diagnosed and fixed in Step 11 (see reports/step11_project_fix_report.md)."
+}

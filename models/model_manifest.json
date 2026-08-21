@@ -1,0 +1,204 @@
+{
+  "models": {
+    "volume_random_forest.joblib": {
+      "task": "traffic_volume",
+      "artifact_filename": "volume_random_forest.joblib",
+      "sha256": "ea04d90af6ecfe826dd5c815cffd4180f032bfe53dfed4e5f016a9e1bde4e547",
+      "version": "ea04d90af6ec",
+      "training_script": "src/train_baselines.py",
+      "role": "production"
+    },
+    "volume_decision_tree.joblib": {
+      "task": "traffic_volume",
+      "artifact_filename": "volume_decision_tree.joblib",
+      "sha256": "5b8018bd035ec28c5a4e15801ecffaace8125b7ff570b8d7ad1add438bab0fbe",
+      "version": "5b8018bd035e",
+      "training_script": "src/train_baselines.py",
+      "role": "candidate (not selected)"
+    },
+    "volume_linear_regression.joblib": {
+      "task": "traffic_volume",
+      "artifact_filename": "volume_linear_regression.joblib",
+      "sha256": "4672b41785be9c80bbf8520435dc190d7b19e3516b1eb3b352c966201d178939",
+      "version": "4672b41785be",
+      "training_script": "src/train_baselines.py",
+      "role": "candidate (not selected)"
+    },
+    "volume_numpy_gradient_descent.joblib": {
+      "task": "traffic_volume",
+      "artifact_filename": "volume_numpy_gradient_descent.joblib",
+      "sha256": "29663f1c925155cbbc985ec8085ccff3a9c6bca42a3b025352701ab2be3bf529",
+      "version": "29663f1c9251",
+      "training_script": "src/train_baselines.py",
+      "role": "candidate (not selected)"
+    },
+    "svr_volume.joblib": {
+      "task": "traffic_volume",
+      "artifact_filename": "svr_volume.joblib",
+      "sha256": "c29d990c0b693ae62dfc1cc95cb190b47ea1110ac474b6c851a746aa1723f0bf",
+      "version": "c29d990c0b69",
+      "training_script": "src/train_advanced.py",
+      "role": "candidate (not selected)"
+    },
+    "xgb_volume.joblib": {
+      "task": "traffic_volume",
+      "artifact_filename": "xgb_volume.joblib",
+      "sha256": "5ffff31aad0b776e0ee61c777336df3198dbe10328f681fa2a35390363402b0e",
+      "version": "5ffff31aad0b",
+      "training_script": "src/train_advanced.py",
+      "role": "candidate (not selected -- close but not better than RF)"
+    },
+    "congestion_hgb_final.joblib": {
+      "task": "congestion",
+      "artifact_filename": "congestion_hgb_final.joblib",
+      "sha256": "a469c27a147cacc3454aca823eb678d44e531e030ce4b3b5e9ba70d221a63835",
+      "version": "a469c27a147c",
+      "training_script": "src/train_improved.py",
+      "role": "production",
+      "model_card": "models/congestion_hgb_final_model_card.json",
+      "training_window": {
+        "train_end": "2025-04-16T23:00:00.000000",
+        "validation_end": "2025-05-09T11:00:00.000000",
+        "trained_on": "train + validation (post-tuning refit)"
+      },
+      "test_metrics": {
+        "model": "HistGradientBoosting (trend features)",
+        "Accuracy": 0.8769629629629629,
+        "Macro-F1": 0.7692845665049604
+      }
+    },
+    "congestion_random_forest.joblib": {
+      "task": "congestion",
+      "artifact_filename": "congestion_random_forest.joblib",
+      "sha256": "8ca1061a9ea2da9cb57cb1058d936707f7929484ba25afee8567fad652d25631",
+      "version": "8ca1061a9ea2",
+      "training_script": "src/train_baselines.py",
+      "role": "candidate (superseded by Step 11 model)"
+    },
+    "congestion_decision_tree.joblib": {
+      "task": "congestion",
+      "artifact_filename": "congestion_decision_tree.joblib",
+      "sha256": "f2eaa120c14d099bd53317b71a3d680248fa5bea5bdc6d448d0485db1df8d444",
+      "version": "f2eaa120c14d",
+      "training_script": "src/train_baselines.py",
+      "role": "candidate (not selected)"
+    },
+    "svc_congestion.joblib": {
+      "task": "congestion",
+      "artifact_filename": "svc_congestion.joblib",
+      "sha256": "62ee6fa0ea44e7fa85ed2232710d789fe3597bb4a211d29550f72b6c932c5ec3",
+      "version": "62ee6fa0ea44",
+      "training_script": "src/train_advanced.py",
+      "role": "candidate (not selected)"
+    },
+    "xgb_congestion.joblib": {
+      "task": "congestion",
+      "artifact_filename": "xgb_congestion.joblib",
+      "sha256": "643171dbdd589896e601d7c0369da87ee356315cb8f584ae4a3a320652598c14",
+      "version": "643171dbdd58",
+      "training_script": "src/train_advanced.py",
+      "role": "candidate (not selected -- worse than production)"
+    },
+    "risk_logreg_final.joblib": {
+      "task": "accident_risk",
+      "artifact_filename": "risk_logreg_final.joblib",
+      "sha256": "0f281b8378519fa1cadfd033372e13201435c77d529d356f7d0d52b92ff942b1",
+      "version": "0f281b837851",
+      "training_script": "src/train_improved.py",
+      "role": "production",
+      "model_card": "models/risk_logreg_final_model_card.json",
+      "training_window": {
+        "train_end": "2025-04-16T23:00:00.000000",
+        "validation_end": "2025-05-09T11:00:00.000000",
+        "trained_on": "train + validation (post-tuning refit)"
+      },
+      "test_metrics": {
+        "model": "Logistic Regression (dense interaction features)",
+        "ROC-AUC": 0.6270721266600039,
+        "Positive rate": 0.009518518518518518
+      }
+    },
+    "risk_random_forest.joblib": {
+      "task": "accident_risk",
+      "artifact_filename": "risk_random_forest.joblib",
+      "sha256": "54f5bb163d7589734ef4dde8f7a9b1fcc98595fbbff2de1254834f3a232e3bb6",
+      "version": "54f5bb163d75",
+      "training_script": "src/train_baselines.py",
+      "role": "candidate (superseded by Step 11 model)"
+    },
+    "risk_decision_tree.joblib": {
+      "task": "accident_risk",
+      "artifact_filename": "risk_decision_tree.joblib",
+      "sha256": "79aa15c5164934892c8f3920c6e0ef6e8a70624c71670f9f5615df94d37b936d",
+      "version": "79aa15c51649",
+      "training_script": "src/train_baselines.py",
+      "role": "candidate (not selected)"
+    },
+    "svc_risk.joblib": {
+      "task": "accident_risk",
+      "artifact_filename": "svc_risk.joblib",
+      "sha256": "5e30409c0cdb451ec28f61a7eb2c1a1777f31b9c23e9d8d91033a4cbd9a52036",
+      "version": "5e30409c0cdb",
+      "training_script": "src/train_advanced.py",
+      "role": "candidate (not selected)"
+    },
+    "xgb_risk.joblib": {
+      "task": "accident_risk",
+      "artifact_filename": "xgb_risk.joblib",
+      "sha256": "db05ddf70f660e01c8cbf3eb93f34a1036ae174d4fcbc28d4f2e4848223b836c",
+      "version": "db05ddf70f66",
+      "training_script": "src/train_advanced.py",
+      "role": "candidate (not selected -- worse than production)"
+    },
+    "travel_time_model.joblib": {
+      "task": "travel_time",
+      "artifact_filename": "travel_time_model.joblib",
+      "sha256": "f1f74aaeb17c982c243691ee8fe3093e4a010671276bdda7973790224f508b89",
+      "version": "f1f74aaeb17c",
+      "training_script": "src/train_travel_time.py",
+      "role": "production",
+      "model_card": "models/travel_time_model_card.json",
+      "training_window": {
+        "train_end": "2025-04-16T23:00:00.000000",
+        "validation_end": "2025-05-09T11:00:00.000000"
+      },
+      "test_metrics": {
+        "MAE": 0.43150952709196266,
+        "RMSE": 1.041277453046167,
+        "MAPE": 9.318475739794884,
+        "R2": 0.8370955671595797
+      }
+    },
+    "gru_numpy_volume.npz": {
+      "task": "traffic_volume",
+      "artifact_filename": "gru_numpy_volume.npz",
+      "sha256": "ee4bc2c8022e56f2fe0480a8a880feddd26f9e288774929f7ee145581014470e",
+      "version": "ee4bc2c8022e",
+      "training_script": "src/train_gru_numpy.py",
+      "role": "candidate (not selected -- worse RMSE than RF)"
+    }
+  },
+  "supporting_artifacts": {
+    "baseline_scaler.joblib": {
+      "sha256": "cd3a4c8b4fdd24ad7dea991ede2b1249c4579f162c7c584a39ee8bebcd3be3b1"
+    },
+    "advanced_scaler.joblib": {
+      "sha256": "cd3a4c8b4fdd24ad7dea991ede2b1249c4579f162c7c584a39ee8bebcd3be3b1"
+    },
+    "svr_scaler.joblib": {
+      "sha256": "1d81e2ed5aa8f0dd9e60767b33bbdef9a8406537aa9cbbb1cd28cc089fc5f03b"
+    },
+    "svc_scaler.joblib": {
+      "sha256": "1d81e2ed5aa8f0dd9e60767b33bbdef9a8406537aa9cbbb1cd28cc089fc5f03b"
+    },
+    "risk_svc_scaler.joblib": {
+      "sha256": "1d81e2ed5aa8f0dd9e60767b33bbdef9a8406537aa9cbbb1cd28cc089fc5f03b"
+    },
+    "travel_time_scaler.joblib": {
+      "sha256": "cd3a4c8b4fdd24ad7dea991ede2b1249c4579f162c7c584a39ee8bebcd3be3b1"
+    },
+    "xgb_congestion_label_encoder.joblib": {
+      "sha256": "d8dc35778f4c4d7da568914a48b2eaf94ec63ad4d9429060e81c7e5fc6546007"
+    }
+  }
+}

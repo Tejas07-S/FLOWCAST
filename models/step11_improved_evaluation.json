@@ -1,0 +1,16 @@
+{
+  "congestion": {
+    "model": "HistGradientBoosting (trend features)",
+    "Accuracy": 0.8774074074074074,
+    "Macro-F1": 0.768207229671252
+  },
+  "accident_risk": {
+    "model": "Logistic Regression (dense interaction features)",
+    "ROC-AUC": 0.6270721266600039,
+    "Positive rate": 0.009518518518518518
+  },
+  "acceptance": {
+    "congestion_macro_f1_ge_080": false,
+    "risk_auc_ge_075": false
+  }
+}

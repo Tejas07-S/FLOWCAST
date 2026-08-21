@@ -1,0 +1,27 @@
+{
+  "model_name": "XGBoost",
+  "task": "accident_risk",
+  "artifact": "models/xgb_risk.joblib",
+  "training_window": {
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000"
+  },
+  "split": "Chronological 70% train / 15% validation / 15% untouched test",
+  "feature_set_file": "models/feature_list.txt",
+  "hyperparameters": {
+    "n_estimators": 260,
+    "max_depth": 6,
+    "learning_rate": 0.06,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "random_state": 42,
+    "scale_pos_weight": "class-imbalance ratio",
+    "eval_metric": "auc"
+  },
+  "validation_metrics": {
+    "ROC-AUC": 0.5532830592067766
+  },
+  "test_metrics": null,
+  "status": "candidate, not selected -- worse than the production Logistic Regression model (0.540 vs 0.627 val)",
+  "limitations": "Not evaluated on the held-out test window since it was not selected in validation."
+}

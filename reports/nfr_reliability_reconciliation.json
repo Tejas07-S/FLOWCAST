@@ -1,0 +1,35 @@
+{
+  "stage_by_stage_row_accounting": {
+    "1_raw_traffic_rows": 178468,
+    "2_duplicate_road_timestamp_keys_removed": 1767,
+    "3_missing_windows_restored (net effect on row count)": 4499,
+    "4_rows_after_cleaning (Step 3 output)": 181200,
+    "5_rows_after_merge_with_weather_calendar (Step 4 output)": 181200,
+    "6_rows_excluded_for_feature_engineering (Step 6, structurally unavailable)": 1200,
+    "7_final_modelling_rows (flowcast_features.csv)": 180000
+  },
+  "reconciliation_check": {
+    "expected_final_rows": 180000,
+    "actual_final_rows": 180000,
+    "matches": true
+  },
+  "per_record_audit_trail": {
+    "cleaning_audit_events (data_quality_rejections.csv)": 75010,
+    "cleaning_audit_by_action": {
+      "imputed: short (<=4-step) time interpolation within road, else segment median": 36234,
+      "derived from the documented volume/capacity banding rule": 31123,
+      "row restored to the grid, then all numeric fields imputed (see below)": 4499,
+      "dropped": 1767,
+      "converted to missing (out-of-range value)": 704,
+      "harmonised to clear/cloudy/rain/fog vocabulary": 405,
+      "imputed: time interpolation within station, else station median": 278
+    },
+    "feature_exclusion_audit_events (feature_engineering_exclusions.csv)": 1200,
+    "feature_exclusion_by_reason": {
+      "insufficient history for a 48-window (same-time-yesterday) lag (structurally unavailable, not bad data)": 1175,
+      "final window(s) for this road: no t+1 target available (structurally unavailable, not bad data)": 25
+    }
+  },
+  "silent_drops": 0,
+  "definition_used": "A 'silent' drop would be any row missing from the final dataset that isn't accounted for by a logged, reasoned audit-trail entry above. Every row removed at any stage (duplicate dedup, or structurally-unavailable feature/target windows) has a corresponding row in one of the two CSV audit trails referenced here. Rows with bad/missing VALUES are not dropped at all -- they are corrected or imputed in place, which is why the traffic row count only drops for true duplicate keys."
+}

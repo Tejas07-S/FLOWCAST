@@ -1,0 +1,24 @@
+{
+  "model_name": "SVC (RBF kernel)",
+  "task": "congestion",
+  "artifact": "models/svc_congestion.joblib",
+  "training_window": {
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000"
+  },
+  "split": "Chronological 70% train / 15% validation / 15% untouched test",
+  "feature_set_file": "models/feature_list.txt",
+  "hyperparameters": {
+    "C": 12,
+    "gamma": "scale",
+    "kernel": "rbf",
+    "class_weight": "balanced",
+    "training_sample_size": 5000
+  },
+  "validation_metrics": {
+    "Macro-F1": 0.6877216869888124
+  },
+  "test_metrics": null,
+  "status": "candidate, not selected",
+  "limitations": "Trained on a 5,000-row sample; weakest classification candidate on validation (Macro-F1 ~0.69)."
+}

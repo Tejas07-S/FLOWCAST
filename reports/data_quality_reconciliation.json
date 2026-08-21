@@ -1,0 +1,16 @@
+{
+  "raw_rows_ingested (traffic+weather+calendar)": 189491,
+  "traffic_raw_rows": 178468,
+  "traffic_duplicate_keys_dropped": 1767,
+  "traffic_final_rows": 181200,
+  "traffic_audit_events_logged": 74327,
+  "weather_raw_rows": 10872,
+  "weather_final_rows": 10872,
+  "weather_audit_events_logged": 683,
+  "calendar_raw_rows": 151,
+  "calendar_final_rows": 151,
+  "calendar_audit_events_logged": 0,
+  "total_audit_events_logged": 75010,
+  "silent_drops": 0,
+  "note": "Every row present in the raw traffic file survives cleaning (dedup keeps one copy per key; nothing else is removed). 'dropped' above refers only to duplicate-key retries where a more complete copy of the same road/timestamp was kept. All other rows are corrected, imputed, restored, or derived -- never silently discarded -- and every such event is a row in data_quality_rejections.csv."
+}

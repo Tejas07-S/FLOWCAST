@@ -1,0 +1,27 @@
+{
+  "model_name": "XGBoost",
+  "task": "traffic_volume",
+  "artifact": "models/xgb_volume.joblib",
+  "training_window": {
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000"
+  },
+  "split": "Chronological 70% train / 15% validation / 15% untouched test",
+  "feature_set_file": "models/feature_list.txt",
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": "tuned via 3-fold time-series CV (6 or 8)",
+    "learning_rate": "tuned via 3-fold time-series CV (0.08 or 0.06)",
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "random_state": 42,
+    "tuning_record": "reports/xgboost_time_cv.csv"
+  },
+  "validation_metrics": {
+    "MAPE": 10.451857103901531,
+    "RMSE": 59.03035508434856
+  },
+  "test_metrics": null,
+  "status": "candidate, not selected -- close to Random Forest on validation RMSE (59.8 vs ~60.9) but not enough of a margin to justify replacing the already-selected production model",
+  "limitations": "Not evaluated on the held-out test window since it was not selected in validation."
+}

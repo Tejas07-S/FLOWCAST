@@ -1,0 +1,18 @@
+{
+  "split": "chronological unique timestamps: 70% train / 15% validation / 15% untouched test",
+  "train_end": "2025-04-16T23:00:00.000000",
+  "validation_end": "2025-05-09T11:00:00.000000",
+  "rows": {
+    "train": 126000,
+    "validation": 27000,
+    "test": 27000
+  },
+  "feature_count": 46,
+  "feature_file": "models/feature_list.txt",
+  "targets": [
+    "target_volume_next",
+    "target_congestion_next",
+    "target_accident_risk_next"
+  ],
+  "note": "This file reports validation metrics only. The test set is reserved for the final Step 10 comparison."
+}

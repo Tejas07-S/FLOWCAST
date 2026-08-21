@@ -1,0 +1,43 @@
+{
+  "model_name": "NumPy GRU (from scratch)",
+  "task": "traffic_volume",
+  "artifact": "models/gru_numpy_volume.npz",
+  "training_script": "src/train_gru_numpy.py",
+  "implementation": "Hand-implemented GRU gates and backpropagation-through-time in raw NumPy -- no PyTorch/TensorFlow, no pretrained weights.",
+  "hyperparameters": {
+    "model": "NumPy GRU",
+    "sequence_length": 12,
+    "input_features": [
+      "traffic_volume",
+      "avg_speed",
+      "occupancy",
+      "rainfall",
+      "visibility",
+      "temperature",
+      "signal_timing",
+      "road_capacity",
+      "public_holiday",
+      "event_flag",
+      "roadwork_flag"
+    ],
+    "hidden_units": 20,
+    "epochs_completed": 27,
+    "training_sequences": 50000,
+    "validation_sequences": 27000,
+    "validation_mape": 11.069800032183732,
+    "validation_rmse": 62.84303869892289,
+    "random_forest_validation_rmse": 60.9376,
+    "beats_random_forest": false,
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000"
+  },
+  "test_metrics": {
+    "model": "NumPy GRU",
+    "MAE": 46.117583589868076,
+    "RMSE": 66.1275407995486,
+    "MAPE": 11.72822682239784,
+    "R2": 0.946828935724437
+  },
+  "status": "NOT MET -- RMSE 66.13 vs Random Forest's 61.51; GRU does not beat the classical model on this data",
+  "limitations": "Sequence models typically need more data/longer training to beat well-tuned tree ensembles on tabular-style traffic features; see reports/gru_results.md for training curves."
+}

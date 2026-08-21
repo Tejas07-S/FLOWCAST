@@ -1,0 +1,37 @@
+{
+  "dataset_name": "FlowCast Northline Corridor",
+  "dataset_version": "7c3f81d0de761d59",
+  "pipeline_version": "537ee96b2c1a545c",
+  "version_derivation": "SHA-256(sorted raw-file hashes + pipeline_version); pipeline_version = SHA-256(concatenated source of clean_datasets.py, merge_datasets.py, features.py). Deterministic: identical raw files and identical pipeline code always produce this exact version string. Not a timestamp or random ID.",
+  "raw_sources": {
+    "traffic_sensor_log.csv": {
+      "sha256": "8f793f3643c891d4fdda7b66c5c4792d24f4db3f26a07cccb8f1d613e254062a",
+      "size_bytes": 31231835
+    },
+    "weather_observations.csv": {
+      "sha256": "63f3dc54a491dfd5d4663d8bf0602779084c30a1396f0c7b4fd177e132bc8a31",
+      "size_bytes": 540212
+    },
+    "calendar_events.csv": {
+      "sha256": "60d3de6b731486e02f6edaa3515af87c2472231a211b48d94d7a3cad38799b9c",
+      "size_bytes": 3114
+    }
+  },
+  "processed_outputs": {
+    "flowcast_merged.csv": {
+      "sha256": "45e1043c51caa843c5cb2ae569d0c209844c063f125484934012c8402d914cac",
+      "row_count": 181200,
+      "column_count": 34
+    },
+    "flowcast_features.csv": {
+      "sha256": "c07e22ec283001ce98601d01ef05416b268df56210b1ab4a549599b4e19d5e8f",
+      "row_count": 180000,
+      "column_count": 78
+    }
+  },
+  "generation_pipeline": [
+    "clean_datasets.py",
+    "merge_datasets.py",
+    "features.py"
+  ]
+}

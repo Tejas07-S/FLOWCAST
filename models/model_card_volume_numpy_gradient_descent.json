@@ -1,0 +1,26 @@
+{
+  "model_name": "NumPy Gradient Descent (Linear Regression from scratch)",
+  "task": "traffic_volume",
+  "artifact": "models/volume_numpy_gradient_descent.joblib",
+  "training_window": {
+    "train_end": "2025-04-16T23:00:00.000000",
+    "validation_end": "2025-05-09T11:00:00.000000"
+  },
+  "split": "chronological unique timestamps: 70% train / 15% validation / 15% untouched test",
+  "feature_set_file": "models/feature_list.txt",
+  "feature_count": 46,
+  "hyperparameters": {
+    "learning_rate": 0.03,
+    "iterations": 250,
+    "implementation": "src/numpy_gradient_descent.py"
+  },
+  "validation_metrics": {
+    "MAE": 51.8894,
+    "RMSE": 72.9516,
+    "MAPE": 13.7412,
+    "R2": 0.9314
+  },
+  "test_metrics": null,
+  "status": "candidate, not selected -- included to demonstrate the underlying optimisation mathematics (explicit batch gradient descent) rather than to compete on accuracy",
+  "limitations": "Same linear-model ceiling as scikit-learn's LinearRegression; slightly worse fit due to finite iteration count rather than a closed-form solution."
+}

@@ -1,0 +1,9 @@
+task,model,MAE,RMSE,MAPE,R2,Accuracy,Macro-F1,F1,ROC-AUC
+volume_validation,numpy_gradient_descent,51.8894,72.9516,13.7412,0.9314,,,,
+volume_validation,linear_regression,50.2083,71.4184,13.02,0.9343,,,,
+volume_validation,decision_tree,47.9896,71.3459,11.4076,0.9344,,,,
+volume_validation,random_forest,41.0922,60.376,9.8953,0.953,,,,
+congestion_validation,decision_tree,,,,,0.8285,0.7067,,
+congestion_validation,random_forest,,,,,0.8554,0.7463,,
+risk_validation,decision_tree,,,,,,,0.0216,0.514
+risk_validation,random_forest,,,,,,,0.0247,0.497

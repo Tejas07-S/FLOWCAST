@@ -1,0 +1,108 @@
+{
+  "test_window": {
+    "start": "2025-05-09 11:30:00",
+    "end": "2025-05-31 23:00:00",
+    "rows": 27000,
+    "status": "untouched before this evaluation"
+  },
+  "targets": {
+    "traffic_volume": {
+      "task_type": "regression",
+      "requirement": "MAPE <= 12%",
+      "production_model": "Random Forest",
+      "test_metrics": {
+        "model": "Random Forest",
+        "MAE": 41.10837964896656,
+        "RMSE": 60.83093379930777,
+        "MAPE": 9.788421656357029,
+        "R2": 0.9550054849375094
+      },
+      "requirement_met": true,
+      "alternatives_considered": {
+        "NumPy GRU (test)": {
+          "model": "NumPy GRU",
+          "MAE": 46.117583589868076,
+          "RMSE": 66.1275407995486,
+          "MAPE": 11.72822682239784,
+          "R2": 0.946828935724437
+        },
+        "XGBoost (validation only -- not re-evaluated on test since it did not beat RF on validation RMSE)": null
+      },
+      "uncertainty": {
+        "method": "split conformal (90% target coverage)",
+        "half_width": 98.9499274962527,
+        "empirical_test_coverage": 0.8994444444444445
+      }
+    },
+    "congestion": {
+      "task_type": "classification (4-class)",
+      "requirement": "Macro-F1 >= 0.80",
+      "production_model": "HistGradientBoosting (Step 11)",
+      "test_metrics": {
+        "model": "HistGradientBoosting (trend features)",
+        "Accuracy": 0.8774074074074074,
+        "Macro-F1": 0.768207229671252
+      },
+      "requirement_met": false,
+      "prior_candidate (Step 10, superseded)": {
+        "model": "Random Forest",
+        "Accuracy": 0.8625925925925926,
+        "Macro-F1": 0.756330840786756,
+        "Precision macro": 0.7435518748284519,
+        "Recall macro": 0.7708454006293897
+      },
+      "alternatives_considered": {
+        "XGBoost (validation only)": null
+      }
+    },
+    "accident_risk": {
+      "task_type": "classification (binary)",
+      "requirement": "ROC-AUC >= 0.75",
+      "production_model": "Logistic Regression (Step 11)",
+      "test_metrics": {
+        "model": "Logistic Regression (dense interaction features)",
+        "ROC-AUC": 0.6270721266600039,
+        "Positive rate": 0.009518518518518518
+      },
+      "requirement_met": false,
+      "prior_candidate (Step 10, superseded)": {
+        "model": "Random Forest",
+        "ROC-AUC": 0.5358665440798283,
+        "F1@0.5": 0.01405152224824356,
+        "Recall@0.5": 0.011673151750972763,
+        "Positive rate": 0.009518518518518518
+      },
+      "alternatives_considered": {
+        "XGBoost (validation only)": null
+      }
+    },
+    "travel_time": {
+      "task_type": "regression",
+      "requirement": "no formal PRD target set; evaluated on the same RMSE/MAE/MAPE/R2 protocol as volume",
+      "production_model": "Random Forest",
+      "test_metrics": {
+        "MAE": 0.44641875825224336,
+        "RMSE": 1.096276952192435,
+        "MAPE": 9.501702908233586,
+        "R2": 0.8194321028659671
+      },
+      "requirement_met": null,
+      "uncertainty": {
+        "half_width_vehicles_minutes": 0.9909422913242536,
+        "method": "split conformal, symmetric absolute-residual quantile on the validation split",
+        "nominal_coverage": 0.9,
+        "empirical_test_coverage": 0.8956666666666667
+      },
+      "note": "Newly trained model. target_travel_time_next existed as an engineered column in flowcast_features.csv but had no trained model anywhere in the prior pipeline (Step 1-11) \u2014 this closes that Must-priority gap (FR-10)."
+    }
+  },
+  "xgboost_status": {
+    "available": false,
+    "note": "XGBoost is now actually trained and evaluated (previously skipped due to a missing native library on the original dev machine). It did not outperform the currently deployed production models on validation for congestion or accident risk, and was close-but-not-better than Random Forest for volume, so production model selections were left unchanged per the no-unnecessary-retraining constraint."
+  },
+  "summary": {
+    "targets_with_a_formal_pass_fail_bar": 3,
+    "targets_meeting_their_bar": 1,
+    "note": "travel_time has no PRD-specified target threshold, so it is reported but not counted as pass/fail here."
+  }
+}

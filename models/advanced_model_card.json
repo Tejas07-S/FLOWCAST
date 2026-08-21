@@ -1,0 +1,15 @@
+{
+  "split": "Chronological 70% train / 15% validation / 15% untouched test",
+  "train_end": "2025-04-16T23:00:00.000000",
+  "validation_end": "2025-05-09T11:00:00.000000",
+  "xgboost_available": false,
+  "xgboost_load_error": "XGBoost Library (libxgboost.dylib) could not be loaded.",
+  "xgboost_time_cv": [],
+  "svm_training_rows": {
+    "volume": 5000,
+    "congestion": 5000,
+    "risk": 5000
+  },
+  "risk_training_positive_rate": 0.00915873015873016,
+  "note": "Validation used only for selection; no test metrics are reported."
+}

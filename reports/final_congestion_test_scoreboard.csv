@@ -1,0 +1,2 @@
+model,Accuracy,Macro-F1,Precision macro,Recall macro
+Random Forest,0.8626,0.7563,0.7436,0.7708
